@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: bina-yemot-gpt
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: YEMOT_API_USERNAME
+        sync: false
+      - key: YEMOT_API_PASSWORD
+        sync: false
+      - key: YEMOT_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: GEMINI_MODELS
+        value: "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash"
+      - key: REQUEST_TIMEOUT_MS
+        value: "10000"
+      - key: YEMOT_AUDIO_MIME_TYPE
+        value: "audio/wav"
+      - key: YEMOT_VOICE_OPTIONS
+        value: "1:Elik_2100,2:Jacob,3:ymMale"
